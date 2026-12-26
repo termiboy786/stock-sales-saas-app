@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_light">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:background="@color/primary" android:gravity="center_vertical"
+        android:paddingStart="8dp" android:paddingEnd="16dp" android:orientation="horizontal">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert" android:tint="#FFFFFF"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="8dp">
+            <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Product" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvProductMeta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="30 pcs/box  •  GST 18%" android:textColor="#B3FFFFFF" android:textSize="11sp"/>
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAddVariant"
+            android:layout_width="wrap_content" android:layout_height="36dp"
+            android:text="+ Variant" android:textSize="11sp"
+            app:backgroundTint="#FFFFFF" android:textColor="@color/primary" app:cornerRadius="8dp"/>
+    </LinearLayout>
+
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp" android:visibility="gone"/>
+
+    <TextView android:id="@+id/tvNoVariants" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="No variants yet. Tap + Variant to add."
+        android:textSize="13sp" android:textColor="@color/text_hint" android:gravity="center"
+        android:padding="24dp" android:visibility="gone"/>
+
+    <!-- VARIANTS TABLE -->
+    <LinearLayout android:id="@+id/tableVariants"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical">
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:orientation="vertical">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="44dp"
+                    android:background="@color/primary" android:orientation="horizontal">
+                    <TextView style="@style/TableHeader" android:text="Color" android:minWidth="90dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Size" android:minWidth="100dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="GST%" android:minWidth="60dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Cost/Box&#10;(ex-GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Cost/Box&#10;(+GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Stock" android:minWidth="100dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Total Value&#10;(ex-GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Total Value&#10;(+GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView android:id="@+id/tvVariantActionsHeader" style="@style/TableHeader" android:text="Actions" android:minWidth="120dp"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvVariants"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- NO-VARIANT TABLE -->
+    <LinearLayout android:id="@+id/tableNoVariant"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:orientation="vertical">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="44dp"
+                    android:background="@color/primary" android:orientation="horizontal">
+                    <TextView style="@style/TableHeader" android:text="GST%" android:minWidth="60dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Cost/Box&#10;(ex-GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Cost/Box&#10;(+GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Stock" android:minWidth="100dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Total Value&#10;(ex-GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView style="@style/TableHeader" android:text="Total Value&#10;(+GST)" android:minWidth="110dp"/>
+                    <View style="@style/TableDivider"/>
+                    <TextView android:id="@+id/tvNoVariantActionsHeader" style="@style/TableHeader" android:text="Actions" android:minWidth="90dp"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvNoVariant"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/primary" android:padding="14dp">
+        <TextView android:id="@+id/tvTotalInventory" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="TOTAL INVENTORY VALUE = ₹0.00"
+            android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" android:gravity="center"/>
+    </LinearLayout>
+
+</LinearLayout>

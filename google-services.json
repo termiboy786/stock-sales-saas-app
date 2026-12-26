@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "136736608914",
+    "project_id": "smb-enterprises",
+    "storage_bucket": "smb-enterprises.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136736608914:android:f21acb17b382bb46eb8c4b",
+        "android_client_info": {
+          "package_name": "com.example.smbenterprises"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATMx5m25e8_Bm1oJxLROZtIPANRxdEpaI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

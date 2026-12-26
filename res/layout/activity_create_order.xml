@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_light">
+
+    <!-- Top Bar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:background="@color/primary" android:gravity="center_vertical"
+        android:paddingStart="8dp" android:paddingEnd="16dp" android:orientation="horizontal">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="40dp" android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert" android:tint="#FFFFFF"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Create Order"
+            android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"
+            android:layout_marginStart="8dp"/>
+
+        <!-- Cart Badge -->
+        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCartReview"
+                android:layout_width="wrap_content" android:layout_height="36dp"
+                android:text="🛒 Place Order" android:textSize="12sp"
+                app:backgroundTint="#FFFFFF" android:textColor="@color/primary"
+                app:cornerRadius="8dp"/>
+            <TextView android:id="@+id/tvCartBadge"
+                android:layout_width="20dp" android:layout_height="20dp"
+                android:background="@color/error" android:textColor="#FFFFFF"
+                android:textSize="10sp" android:textStyle="bold" android:gravity="center"
+                android:layout_gravity="top|end" android:visibility="gone"/>
+        </FrameLayout>
+
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="24dp"
+            android:layout_height="24dp" android:layout_marginStart="8dp" android:visibility="gone"/>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <!-- GST Toggle -->
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Order"
+                        android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    <TextView android:id="@+id/tvGstLabel" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="With GST"
+                        android:textSize="13sp" android:textColor="@color/primary"
+                        android:layout_marginEnd="12dp"/>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switchGst"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:checked="true"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Business Details -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="BUSINESS DETAILS" android:textSize="11sp"
+                android:textColor="@color/text_secondary" android:textStyle="bold"
+                android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp" android:hint="Business Name *"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etBusinessName" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:inputType="textCapWords"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp" android:hint="Contact Person *"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etContactPerson" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:inputType="textCapWords"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:hint="Contact Mobile * (10 digits)"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etContactPhone" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:inputType="phone"
+                            android:maxLength="10"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Product Selection -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ADD PRODUCTS" android:textSize="11sp"
+                android:textColor="@color/text_secondary" android:textStyle="bold"
+                android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Product" android:textSize="12sp"
+                        android:textColor="@color/text_secondary" android:layout_marginBottom="6dp"/>
+                    <Spinner android:id="@+id/spinnerProduct" android:layout_width="match_parent"
+                        android:layout_height="48dp" android:background="@drawable/bg_spinner"
+                        android:layout_marginBottom="16dp"/>
+
+                    <LinearLayout android:id="@+id/layoutVariantSection"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:visibility="gone">
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Variant" android:textSize="12sp"
+                            android:textColor="@color/text_secondary" android:layout_marginBottom="6dp"/>
+                        <Spinner android:id="@+id/spinnerVariant" android:layout_width="match_parent"
+                            android:layout_height="48dp" android:background="@drawable/bg_spinner"
+                            android:layout_marginBottom="8dp"/>
+
+                        <TextView android:id="@+id/tvVariantInfo" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:textSize="12sp"
+                            android:textColor="@color/primary" android:textStyle="bold"
+                            android:layout_marginBottom="12dp" android:visibility="gone"/>
+
+                    </LinearLayout>
+
+                    <!-- No variant product info -->
+                    <TextView android:id="@+id/tvNoVariantInfo" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="12sp"
+                        android:textColor="@color/primary" android:textStyle="bold"
+                        android:layout_marginBottom="12dp" android:visibility="gone"/>
+
+                    <!-- Quantity + Add — shown for both variant and no-variant products -->
+                    <LinearLayout android:id="@+id/layoutQuantitySection"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:visibility="gone">
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:layout_marginEnd="12dp"
+                            android:hint="Quantity (Boxes)"
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etQuantity" android:layout_width="match_parent"
+                                android:layout_height="wrap_content" android:inputType="number"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddToCart" android:layout_width="wrap_content"
+                            android:layout_height="48dp" android:text="+ Add"
+                            app:backgroundTint="@color/primary" app:cornerRadius="8dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Cart Section -->
+            <LinearLayout android:id="@+id/layoutCartSection"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CART" android:textSize="11sp"
+                    android:textColor="@color/text_secondary" android:textStyle="bold"
+                    android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCart"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp" android:nestedScrollingEnabled="false"/>
+
+                <!-- Totals -->
+                <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+                    app:cardCornerRadius="12dp" app:cardElevation="3dp"
+                    app:cardBackgroundColor="@color/primary">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal" android:layout_marginBottom="6dp">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="Total (ex-GST)"
+                                android:textSize="13sp" android:textColor="#B3FFFFFF"/>
+                            <TextView android:id="@+id/tvTotalBeforeGst" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="₹0.00"
+                                android:textSize="13sp" android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal" android:layout_marginBottom="6dp">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:id="@+id/tvGstSummaryLabel" android:layout_weight="1" android:text="GST"
+                                android:textSize="13sp" android:textColor="#B3FFFFFF"/>
+                            <TextView android:id="@+id/tvTotalGst" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="₹0.00"
+                                android:textSize="13sp" android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+                        <View android:layout_width="match_parent" android:layout_height="1dp"
+                            android:background="#33FFFFFF" android:layout_marginBottom="8dp"/>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                                android:layout_weight="1" android:text="Grand Total"
+                                android:textSize="15sp" android:textColor="#FFFFFF" android:textStyle="bold"/>
+                            <TextView android:id="@+id/tvGrandTotal" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="₹0.00"
+                                android:textSize="18sp" android:textColor="#FFFFFF" android:textStyle="bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

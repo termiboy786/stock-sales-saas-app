@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_light">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/primary"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="16dp"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_revert"
+            android:tint="#FFFFFF"/>
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sales Performance"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"/>
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="32dp"
+        android:visibility="gone"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <androidx.gridlayout.widget.GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:columnCount="2"
+                app:rowCount="3">
+
+                <androidx.cardview.widget.CardView
+                    app:layout_columnWeight="1" app:layout_rowWeight="1"
+                    android:layout_margin="6dp" app:cardCornerRadius="12dp"
+                    app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total Orders" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalOrders" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textSize="28sp" android:textStyle="bold" android:textColor="@color/primary"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    app:layout_columnWeight="1" app:layout_rowWeight="1"
+                    android:layout_margin="6dp" app:cardCornerRadius="12dp"
+                    app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Units Sold" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalUnits" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textSize="28sp" android:textStyle="bold" android:textColor="@color/primary"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    app:layout_columnWeight="1" app:layout_rowWeight="1"
+                    android:layout_margin="6dp" app:cardCornerRadius="12dp"
+                    app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Revenue (ex-GST)" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalRevenue" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="₹0.00"
+                            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/success"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    app:layout_columnWeight="1" app:layout_rowWeight="1"
+                    android:layout_margin="6dp" app:cardCornerRadius="12dp"
+                    app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="GST Collected" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalGst" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="₹0.00"
+                            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/accent"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    app:layout_columnWeight="1" app:layout_rowWeight="1"
+                    android:layout_margin="6dp" app:cardCornerRadius="12dp"
+                    app:cardElevation="3dp" app:cardBackgroundColor="@color/primary"
+                    android:layout_width="0dp" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Grand Total" android:textSize="11sp" android:textColor="#B3FFFFFF"/>
+                        <TextView android:id="@+id/tvGrandTotal" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="₹0.00"
+                            android:textSize="20sp" android:textStyle="bold" android:textColor="#FFFFFF"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    app:layout_columnWeight="1" app:layout_rowWeight="1"
+                    android:layout_margin="6dp" app:cardCornerRadius="12dp"
+                    app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card"
+                    android:layout_width="0dp" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Avg Order Value" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvAvgOrder" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="₹0.00"
+                            android:textSize="20sp" android:textStyle="bold" android:textColor="@color/primary"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </androidx.gridlayout.widget.GridLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
