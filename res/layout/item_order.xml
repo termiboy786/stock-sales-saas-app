@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="4dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="@color/bg_card">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="14dp" android:gravity="center_vertical">
+
+        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+            android:layout_marginEnd="12dp">
+
+            <!-- NEW: green dot -->
+            <ImageView android:id="@+id/ivStatusDot"
+                android:layout_width="14dp" android:layout_height="14dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/presence_online"
+                android:visibility="gone"/>
+
+            <!-- CHECKED: eye icon -->
+            <ImageView android:id="@+id/ivStatusEye"
+                android:layout_width="24dp" android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/ic_menu_view"
+                android:tint="#9E9E9E"
+                android:visibility="gone"/>
+
+            <!-- DELIVERED: white circle + green tick (custom drawable) -->
+            <ImageView android:id="@+id/ivStatusTick"
+                android:layout_width="26dp" android:layout_height="26dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_check_circle"
+                android:visibility="gone"/>
+
+            <!-- CANCELLED: red cross -->
+            <ImageView android:id="@+id/ivStatusCross"
+                android:layout_width="22dp" android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/ic_delete"
+                android:tint="#C62828"
+                android:visibility="gone"/>
+
+        </FrameLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:id="@+id/tvSalespersonName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Salesperson Name" android:textSize="15sp" android:textStyle="bold"
+                android:textColor="@color/text_primary"/>
+
+            <TextView android:id="@+id/tvBusinessName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Business Name" android:textSize="14sp" android:textStyle="bold"
+                android:textColor="@color/primary" android:layout_marginTop="2dp"/>
+
+            <TextView android:id="@+id/tvContactInfo"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Contact: — | —"
+                android:textSize="12sp" android:textColor="@color/text_secondary"
+                android:layout_marginTop="2dp"/>
+
+            <TextView android:id="@+id/tvOrderMeta"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="26-ORD0001 | 11 Mar 2026 | 3:45 PM"
+                android:textSize="11sp" android:textColor="@color/text_hint"
+                android:layout_marginTop="4dp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

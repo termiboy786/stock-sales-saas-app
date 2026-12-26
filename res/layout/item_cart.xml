@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp" app:cardCornerRadius="10dp"
+    app:cardElevation="2dp" app:cardBackgroundColor="@color/bg_card">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+
+        <!-- Row 1: Product name + Remove button with space -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/tvProduct" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="13sp"
+                    android:textStyle="bold" android:textColor="@color/text_primary"/>
+                <TextView android:id="@+id/tvVariant" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="11sp"
+                    android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+            </LinearLayout>
+            <!-- Space between name and remove -->
+            <TextView android:id="@+id/btnRemove" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="✕ Remove"
+                android:textSize="11sp" android:textColor="@color/error"
+                android:padding="4dp" android:layout_marginStart="12dp"
+                android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+
+        <!-- Row 2: Qty + price breakdown -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp"
+            android:gravity="center_vertical">
+            <TextView android:id="@+id/tvQty" android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp" android:textColor="@color/text_secondary"
+                android:layout_marginEnd="8dp"/>
+            <TextView android:id="@+id/tvPriceBreakdown" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="12sp" android:textColor="@color/text_secondary"
+                android:gravity="end"/>
+        </LinearLayout>
+
+        <!-- Row 3: Total line -->
+        <TextView android:id="@+id/tvLineTotal" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textSize="14sp"
+            android:textStyle="bold" android:textColor="@color/success"
+            android:gravity="end" android:layout_marginTop="2dp"/>
+
+        <!-- Keep tvPrice hidden for compatibility -->
+        <TextView android:id="@+id/tvPrice" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:visibility="gone"/>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

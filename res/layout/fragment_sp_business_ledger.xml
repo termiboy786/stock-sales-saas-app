@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/bg_light">
+
+        <!-- Balance Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="@color/bg_card">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/tvBalanceLabel"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="OVERALL BALANCE" android:textSize="11sp"
+                    android:textColor="@color/text_secondary" android:textStyle="bold"
+                    android:letterSpacing="0.1"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginTop="8dp">
+                    <TextView android:id="@+id/tvNetBalance"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="₹0.00"
+                        android:textSize="28sp" android:textStyle="bold"
+                        android:textColor="@color/text_primary"/>
+                </LinearLayout>
+                <!-- Owes + Settled row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="12dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total Owes" android:textSize="11sp"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalOwes"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹0.00" android:textSize="15sp" android:textStyle="bold"
+                            android:textColor="@color/error"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total Settled" android:textSize="11sp"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalSettled"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹0.00" android:textSize="15sp" android:textStyle="bold"
+                            android:textColor="@color/success"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Filter + Add Row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingStart="16dp"
+            android:paddingEnd="16dp" android:paddingBottom="10dp"
+            android:gravity="center_vertical">
+
+            <LinearLayout android:id="@+id/spinnerFilter"
+                android:layout_width="0dp" android:layout_height="40dp"
+                android:layout_weight="1" android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_dropdown"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingStart="12dp" android:paddingEnd="8dp"
+                android:clickable="true" android:focusable="true">
+                <TextView android:id="@+id/tvBusinessFilter"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="All Businesses"
+                    android:textSize="13sp" android:textColor="@color/text_primary"
+                    android:singleLine="true" android:ellipsize="end"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="▼" android:textSize="10sp" android:textColor="@color/text_secondary"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddEntry"
+                android:layout_width="wrap_content" android:layout_height="36dp"
+                android:text="+ Entry" android:textSize="11sp"
+                app:backgroundTint="@color/primary" app:cornerRadius="8dp"/>
+        </LinearLayout>
+
+        <!-- Section label -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="LEDGER ENTRIES"
+            android:textSize="11sp" android:textColor="@color/text_secondary"
+            android:textStyle="bold" android:letterSpacing="0.1"
+            android:paddingStart="16dp" android:paddingBottom="8dp"/>
+
+        <TextView android:id="@+id/tvNoEntries"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="No ledger entries yet" android:textSize="13sp"
+            android:textColor="@color/text_hint" android:gravity="center"
+            android:padding="24dp" android:visibility="gone"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEntries"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"/>
+
+    </LinearLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

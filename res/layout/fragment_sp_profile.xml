@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/swipeRefresh"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/bg_light">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+                android:visibility="gone"/>
+
+            <!-- SECTION A: Basic Info -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="BASIC INFO" android:textSize="11sp" android:textColor="@color/text_secondary"
+                android:textStyle="bold" android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Name" android:textSize="12sp"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvName" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="-"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Username" android:textSize="12sp"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvUsername" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="-"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Phone" android:textSize="12sp"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvPhone" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="-"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Status" android:textSize="12sp"
+                            android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Active"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="@color/success"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- SECTION B: Performance -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="PERFORMANCE"
+                    android:textSize="11sp" android:textColor="@color/text_secondary"
+                    android:textStyle="bold" android:letterSpacing="0.1"/>
+                <LinearLayout android:id="@+id/layoutPerfFilter"
+                    android:layout_width="140dp" android:layout_height="36dp"
+                    android:background="@drawable/bg_dropdown" android:orientation="horizontal"
+                    android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="8dp"
+                    android:clickable="true" android:focusable="true">
+                    <TextView android:id="@+id/tvPerfFilterLabel" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="This Week" android:textSize="12sp" android:textColor="@color/text_primary"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="▼" android:textSize="9sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total Orders" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalOrders" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textSize="24sp" android:textStyle="bold" android:textColor="@color/primary"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Total Sales" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalSales" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="₹0.00"
+                            android:textSize="18sp" android:textStyle="bold" android:textColor="@color/success"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Units Sold" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvTotalUnits" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textSize="24sp" android:textStyle="bold" android:textColor="@color/primary"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- SECTION C: Ledger Summary -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="CASH LEDGER" android:textSize="11sp" android:textColor="@color/text_secondary"
+                android:textStyle="bold" android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+            <androidx.cardview.widget.CardView android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+                app:cardCornerRadius="12dp" app:cardElevation="3dp" app:cardBackgroundColor="@color/bg_card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="12dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Total Debit" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                            <TextView android:id="@+id/tvTotalDebit" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="₹0.00"
+                                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/error"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Total Credit" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                            <TextView android:id="@+id/tvTotalCredit" android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" android:text="₹0.00"
+                                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/success"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/divider" android:layout_marginBottom="12dp"/>
+                    <TextView android:id="@+id/tvPendingBalance" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="No Pending Balance"
+                        android:textSize="16sp" android:textStyle="bold" android:gravity="center"
+                        android:textColor="@color/success"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- SECTION D: Ledger History -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="LEDGER HISTORY" android:textSize="11sp" android:textColor="@color/text_secondary"
+                android:textStyle="bold" android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+            <LinearLayout android:id="@+id/llLedgerHistory"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginBottom="8dp"/>
+
+            <TextView android:id="@+id/tvNoLedger"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="No ledger entries yet" android:textSize="13sp"
+                android:textColor="@color/text_secondary" android:gravity="center"
+                android:padding="16dp" android:visibility="gone"
+                android:layout_marginBottom="16dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

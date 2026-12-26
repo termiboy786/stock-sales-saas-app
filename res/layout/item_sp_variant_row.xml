@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minHeight="60dp" android:orientation="horizontal" android:background="@color/bg_card">
+        <TextView android:id="@+id/tvColor" style="@style/TableCell"
+            android:layout_width="90dp" android:layout_height="match_parent" android:textStyle="bold"/>
+        <View style="@style/TableDivider"/>
+        <TextView android:id="@+id/tvSize" style="@style/TableCell"
+            android:layout_width="100dp" android:layout_height="match_parent"/>
+        <View style="@style/TableDivider"/>
+        <TextView android:id="@+id/tvCostBox" style="@style/TableCell"
+            android:layout_width="110dp" android:layout_height="match_parent"/>
+        <View style="@style/TableDivider"/>
+        <TextView android:id="@+id/tvGst" style="@style/TableCell"
+            android:layout_width="60dp" android:layout_height="match_parent"/>
+        <View style="@style/TableDivider"/>
+        <TextView android:id="@+id/tvCostBoxWithGst" style="@style/TableCell"
+            android:layout_width="110dp" android:layout_height="match_parent"
+            android:textColor="@color/success"/>
+        <View style="@style/TableDivider"/>
+        <LinearLayout android:layout_width="110dp" android:layout_height="match_parent"
+            android:minHeight="60dp" android:orientation="vertical" android:gravity="center"
+            android:padding="4dp" android:background="@color/bg_card">
+            <TextView android:id="@+id/tvStockBoxes" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0 boxes"
+                android:textSize="12sp" android:textStyle="bold" android:textColor="@color/primary"/>
+            <TextView android:id="@+id/tvStockPcs" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="(0 pcs)"
+                android:textSize="10sp" android:textColor="@color/text_secondary"/>
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider"/>
+</LinearLayout>

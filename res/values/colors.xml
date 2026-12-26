@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1A237E</color>
+    <color name="primary_dark">#0D1457</color>
+    <color name="primary_light">#534bae</color>
+    <color name="accent">#FF6F00</color>
+    <color name="bg_white">#FFFFFF</color>
+    <color name="bg_light">#F4F6F9</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="border">#D1D5DB</color>
+    <color name="error">#D32F2F</color>
+    <color name="success">#388E3C</color>
+    <color name="status_new">#2E7D32</color>
+    <color name="status_delivered">#1565C0</color>
+    <color name="status_cancelled">#C62828</color>
+    <color name="status_pending">#E65100</color>
+    <color name="status_approved">#2E7D32</color>
+    <color name="status_rejected">#C62828</color>
+    <color name="status_deactivated">#757575</color>
+    <color name="status_pending_bg">#FFF3E0</color>
+    <color name="status_pending_text">#E65100</color>
+    <color name="status_approved_bg">#E8F5E9</color>
+    <color name="status_approved_text">#2E7D32</color>
+    <color name="status_rejected_bg">#FFEBEE</color>
+    <color name="status_rejected_text">#C62828</color>
+    <color name="status_deactivated_bg">#F5F5F5</color>
+    <color name="status_deactivated_text">#757575</color>
+</resources>
